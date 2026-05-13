@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault Hub | Unblocked</title>
+    <style>
+        :root { --bg: #0a0a0a; --panel: #161616; --accent: #00ff88; --text: #ffffff; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; height: 100vh; overflow: hidden; }
+        
+        /* Sidebar Navigation */
+        .sidebar { width: 80px; background: #000; display: flex; flex-direction: column; align-items: center; border-right: 1px solid #333; }
+        .sidebar button { background: none; border: none; color: #666; font-size: 24px; padding: 20px 0; cursor: pointer; transition: 0.3s; width: 100%; }
+        .sidebar button:hover, .sidebar button.active { color: var(--accent); background: #111; border-left: 4px solid var(--accent); }
+        .sidebar span { font-size: 10px; display: block; font-weight: bold; }
+
+        /* Content Area */
+        .content { flex: 1; position: relative; }
+        .tab { display: none; height: 100%; padding: 20px; box-sizing: border-box; overflow-y: auto; }
+        .tab.active { display: block; }
+
+        /* Search Bar */
+        .search-area { background: var(--panel); padding: 15px; border-radius: 12px; margin-bottom: 20px; display: flex; gap: 10px; border: 1px solid #333; }
+        .search-area input { flex: 1; background: #000; border: 1px solid #444; color: white; padding: 12px; border-radius: 8px; outline: none; }
+        .search-area button { background: var(--accent); color: black; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+        /* Grid for Games/Sites */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; }
+        .card { background: var(--panel); border-radius: 15px; padding: 15px; text-align: center; cursor: pointer; border: 1px solid #222; transition: 0.2s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 0 15px var(--accent); }
+        .card img { width: 100%; height: 100px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+
+        /* Browser Frame */
+        #browserFrame { width: 100%; height: 85%; border: none; background: white; border-radius: 10px; }
+        
+        /* YouTube Player Section */
+        .yt-bypass { background: var(--panel); padding: 20px; border-radius: 15px; text-align: center; }
+        #ytFrame { width: 100%; height: 500px; border: none; border-radius: 10px; background: #000; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <button onclick="showTab('home')" class="active">🏠<span>Home</span></button>
+    <button onclick="showTab('games')">🎮<span>Games</span></button>
+    <button onclick="showTab('web')">🌐<span>Proxy</span></button>
+    <button onclick="showTab('youtube')">📺<span>YouTube</span></button>
+</div>
+
+<div class="content">
+    <!-- HOME / SEARCH -->
+    <div id="home" class="tab active">
+        <h1>Global Search</h1>
+        <div class="search-area">
+            <input type="text" id="webSearch" placeholder="Search the web with DuckDuckGo Lite...">
+            <button onclick="doWebSearch()">SEARCH</button>
+        </div>
+        <p>This search bypasses most school filters by using the DuckDuckGo Lite gateway.</p>
+        <hr style="border: 0.5px solid #333; margin: 40px 0;">
+        <h2>Pinned Popular Sites</h2>
+        <div class="grid" id="siteGrid"></div>
+    </div>
+
+    <!-- GAMES -->
+    <div id="games" class="tab">
+        <h1>All Unblocked Games</h1>
+        <div class="grid" id="gameGrid"></div>
+    </div>
+
+    <!-- PROXY BROWSER -->
+    <div id="web" class="tab">
+        <div class="search-area">
+            <input type="text" id="proxyUrl" placeholder="Enter URL or search term...">
+            <button onclick="proxyGo()">GO</button>
+            <button onclick="closeProxy()" style="background:red; color:white;">EXIT</button>
+        </div>
+        <iframe id="browserFrame" src="https://duckduckgo.com/lite/"></iframe>
+    </div>
+
+    <!-- YOUTUBE BYPASS -->
+    <div id="youtube" class="tab">
+        <div class="yt-bypass">
+            <h1 style="color:#ff0000;">YouTube Unblocker</h1>
+            <p>Type a video name or paste a link. We fix the "Refused to Connect" error automatically.</p>
+            <div class="search-area">
+                <input type="text" id="ytQuery" placeholder="Search YouTube or paste link...">
+                <button onclick="ytSearch()" style="background:red; color:white;">WATCH</button>
+            </div>
+            <iframe id="ytFrame" src=""></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    let gamesData = [];
+
+    // 1. Fetch JSON and Load Content
+    fetch('games.json')
+        .then(res => res.json())
+        .then(data => {
+            gamesData = data;
+            const gameGrid = document.getElementById('gameGrid');
+            const siteGrid = document.getElementById('siteGrid');
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<img src="${item.img}"><h4>${item.name}</h4>`;
+                card.onclick = () => launch(item.url);
+                
+                if (item.category === 'game') gameGrid.appendChild(card);
+                else siteGrid.appendChild(card);
+            });
+        });
+
+    // 2. Navigation Logic
+    function showTab(id) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.sidebar button').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function launch(url) {
+        document.getElementById('browserFrame').src = url;
+        showTab('web');
+    }
+
+    // 3. Built-in Browser Search (DuckDuckGo Lite)
+    function doWebSearch() {
+        const q = document.getElementById('webSearch').value;
+        const url = "https://duckduckgo.com/lite/?q=" + encodeURIComponent(q);
+        launch(url);
+    }
+
+    function proxyGo() {
+        const val = document.getElementById('proxyUrl').value;
+        let url = val;
+        if (!val.includes('.')) {
+            url = "https://duckduckgo.com/lite/?q=" + encodeURIComponent(val);
+        } else if (!val.startsWith('http')) {
+            url = "https://" + val;
+        }
+        document.getElementById('browserFrame').src = url;
+    }
+
+    // 4. YouTube Unblocker (Fixes Connection Error)
+    function ytSearch() {
+        const query = document.getElementById('ytQuery').value;
+        let videoId = "";
+
+        // Check if it's a link or a search
+        if (query.includes('youtube.com/watch?v=')) {
+            videoId = query.split('v=')[1].split('&')[0];
+        } else if (query.includes('youtu.be/')) {
+            videoId = query.split('be/')[1].split('?')[0];
+        } else {
+            // It's a search term -> Send to the Browser Tab via DuckDuckGo
+            const searchUrl = "https://duckduckgo.com/lite/?q=site:youtube.com+" + encodeURIComponent(query);
+            launch(searchUrl);
+            alert("Searching YouTube... Click a video link in the results to try and load it here!");
+            return;
+        }
+
+        // The Fix: Using nocookie embed bypasses the "Refused to Connect" block
+        document.getElementById('ytFrame').src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`;
+    }
+</script>
+</body>
+</html>

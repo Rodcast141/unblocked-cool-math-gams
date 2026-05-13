@@ -1,0 +1,12 @@
+[
+  { "name": "Slope", "category": "game", "url": "https://petezahgames.com/games/slope/index.html", "img": "https://play-lh.googleusercontent.com/u77_Y_f6D6n" },
+  { "name": "1v1.LOL", "category": "game", "url": "https://1v1.lol", "img": "https://play-lh.googleusercontent.com/9n9_LqX6_J3" },
+  { "name": "Minecraft", "category": "game", "url": "https://classic.minecraft.net", "img": "https://www.minecraft.net/etc.clientlibs/minecraft/clientlibs/main/resources/favicon-96x96.png" },
+  { "name": "Retro Bowl", "category": "game", "url": "https://petezahgames.com/games/retro-bowl/index.html", "img": "https://play-lh.googleusercontent.com/v79v_p" },
+  { "name": "Bitlife", "category": "game", "url": "https://petezahgames.com/games/bitlife/index.html", "img": "https://play-lh.googleusercontent.com/Y7..." },
+  { "name": "Moto X3M", "category": "game", "url": "https://petezahgames.com/games/moto-x3m/index.html", "img": "https://play-lh.googleusercontent.com/8N..." },
+  { "name": "Discord", "category": "site", "url": "https://discord.com/app", "img": "https://assets-global.website-files.com/6257adef93867e3d0394e291/6257adef93867e3d0394e291_Discord-Logo-Color.png" },
+  { "name": "Roblox", "category": "site", "url": "https://now.gg/apps/roblox-corporation/5349/roblox.html", "img": "https://images.rbxcdn.com/ce3470129787f0d356240647f9e871d8.png" },
+  { "name": "TikTok", "category": "site", "url": "https://www.tiktok.com", "img": "https://img.freepik.com/premium-vector/tik-tok-logo_578229-290.jpg" },
+  { "name": "Twitch", "category": "site", "url": "https://www.twitch.tv", "img": "https://pngimg.com/uploads/twitch/twitch_PNG28.png" }
+]
